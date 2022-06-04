@@ -1,9 +1,6 @@
 By [lizyubuaa](https://github.com/lizeyubuaa)
 
 
-
-参考：https://docs.gunicorn.org/en/stable/
-
 # Gunicorn是什么
 Gunicorn是基于unix系统，被广泛应用的高性能的Python WSGI HTTP Server。用来解析HTTP请求的网关服务。
 它通常是在进行反向代理（如nginx），或者进行负载均衡（如 AWS ELB）和一个web 应用（比如 Django 或者 Flask）之间。
@@ -48,5 +45,6 @@ gunicorn 还允许每个worker拥有多个线程。在这种模式下，每个wo
 * 不知道怎么选择？ - 建议增加workers数量
 
 # 参考文献
-https://zhuanlan.zhihu.com/p/102716258
-https://blog.csdn.net/xu710263124/article/details/118975404
+* https://docs.gunicorn.org/en/stable/
+* https://zhuanlan.zhihu.com/p/102716258
+* https://blog.csdn.net/xu710263124/article/details/118975404
