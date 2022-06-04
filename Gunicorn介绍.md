@@ -17,6 +17,7 @@ pre-：意味着在任何客户端请求到来之前，就已从master进程fork
 
 # 工作原理
 gunicorn的工作模式一般分为同步worker使用和异步worker使用。
+
 1、同步worker（Sync Worker）
 
 默认的、最简单的worker模式，就是同步模式。
@@ -24,6 +25,7 @@ gunicorn的工作模式一般分为同步worker使用和异步worker使用。
 并且，一个请求一个进程，并发时，是非常消耗CPU和内存的。
 注：因此，只能适合在访问量不大、CPU密集而非I/O的情形。
 但是也有好处，好处就是，即使一个worker的进程crash了，也只会影响到一个请求。不会影响其他的请求
+
 2、异步workers（Async Worker）
 
 异步worker有Gevent和Eventlet两种，都是基于Greenlet实现的。
@@ -32,18 +34,18 @@ gunicorn的工作模式一般分为同步worker使用和异步worker使用。
 例如：我们想在单核机器上运行的gevent：
 gunicorn --worker-class=gevent --worker-connections=1000 --workers=3 main:app
 
-● 1
 解释：worker-connection 是对于 gevent worker 类的特殊设置。（2CPU）+1 仍然是建议的worker数量。
 因为这里是单核，我们设置的是3个worker。在这种情况下，最大的并发请求数是3000（3个worker1000个连接数/worker）
+
 3.多线程模式
 gunicorn 还允许每个worker拥有多个线程。在这种模式下，每个worker都会加载一次，同一个worker生成的每个线程共享相同的内存空间。
 最大的并发请求就是worker * 线程 ， 也就是10
 
 # 建议
-IO 受限 -建议使用gevent或者asyncio
-CPU受限 -建议增加workers数量
-不确定内存占用? -建议使用gthread
-不知道怎么选择？ -建议增加workers数量
+* IO 受限? - 建议使用gevent或者asyncio
+* CPU受限? - 建议增加workers数量
+* 不确定内存占用? - 建议使用gthread
+* 不知道怎么选择？ - 建议增加workers数量
 
 # 参考文献
 https://zhuanlan.zhihu.com/p/102716258
