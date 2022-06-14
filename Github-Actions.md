@@ -1,5 +1,5 @@
 
-By [yufeng97](https://github.com/orgs/ziliantech-org/people/yufeng97)
+By [yufeng97](https://github.com/yufeng97)
 
 ## 基础概念
 在 GitHub Actions 的仓库中**自动化**、自定义和执行软件开发工作流程。 您可以发现、创建和共享操作以执行您喜欢的任何作业（包括 **CI/CD**），并将操作合并到完全自定义的工作流程中。
