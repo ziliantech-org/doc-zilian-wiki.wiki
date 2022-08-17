@@ -77,7 +77,7 @@ Databricks工作区非常整洁直观，根本没有提到Spark这个词，隐�
 
 建立好集群后，可以得到下列的连接参数
 
-![image](https://user-images.githubusercontent.com/35723288/185082629-af7e9679-bdb4-440c-a808-4267c70bcd2c.png)
+![image](https://user-images.githubusercontent.com/35723288/185083541-d949e651-2f8e-45f0-a9d1-113f84a2f3bb.png)
 
 ## 配置ODBC
 
