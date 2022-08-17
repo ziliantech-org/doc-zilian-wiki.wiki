@@ -53,7 +53,7 @@ Databricks工作区非常整洁直观，根本没有提到Spark这个词，隐�
 
 我们关注的主要是SQL接口：
 
-![image-20220817163841539](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20220817163841539.png)
+![image](https://user-images.githubusercontent.com/35723288/185083667-b5f9da85-d612-4d98-81da-3a9ee8863eee.png)
 
 需要建立集群来进行SQL查询：
 
