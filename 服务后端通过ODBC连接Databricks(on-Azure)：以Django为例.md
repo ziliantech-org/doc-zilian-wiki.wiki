@@ -1,4 +1,4 @@
-By：李泽宇(lizy@ziliantech.net), 欧阳图(ouyangt@ziliantech.net)
+By：李泽宇(lizy@ziliantech.net), [欧阳图](https://github.com/ouyangtu)（ouyangt@ziliantech.net）
 ## Databricks与湖仓一体
 
 什么是数据仓库？什么是数据湖？参见[[数据仓库和数据湖 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/399110417)](https://zhuanlan.zhihu.com/p/399110417)
