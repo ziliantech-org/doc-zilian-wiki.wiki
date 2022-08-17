@@ -1,4 +1,3 @@
-# 服务后端通过ODBC连接Databricks(on Azure)：以Django为例
 Author：欧阳图(ouyangt@ziliantech.net)，李泽宇(lizy@ziliantech.net)
 ## Databricks与湖仓一体
 
