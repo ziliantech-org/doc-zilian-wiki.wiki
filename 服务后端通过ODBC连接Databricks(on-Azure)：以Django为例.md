@@ -134,7 +134,7 @@ FROM dev.vc_en
 GROUP BY region, company_name
 ```
 
-5.对于django，没有适用数据源为databricks的engine、ORM库（可参考[[pyodbc - How to use Django with Sql Server - Stack Overflow](https://stackoverflow.com/questions/32770942/how-to-use-django-with-sql-server)](https://stackoverflow.com/questions/32770942/how-to-use-django-with-sql-server)），来将查询结果集转化为对象。因此，为了进行聚合、筛选等操作，要么通过写SQL、要么写复杂的python字符串匹配语句。前者在传参时还需要考虑SQL注入的问题，这是在用django框架不需要考虑的问题。
+5.对于django，没有适用数据源为databricks的engine、ORM库（可参考[[pyodbc - How to use Django with Sql Server - Stack Overflow](https://stackoverflow.com/questions/32770942/how-to-use-django-with-sql-server)](https://stackoverflow.com/questions/32770942/how-to-use-django-with-sql-server)）)，来将查询结果集转化为对象。因此，为了进行聚合、筛选等操作，要么通过写SQL、要么写复杂的python字符串匹配语句。前者在传参时还需要考虑SQL注入的问题，这是在用django框架不需要考虑的问题。
 
 6.如果你使用docker来打包后端服务，需要安装适用databricks的ODBC Driver，可参考如下代码：
 
