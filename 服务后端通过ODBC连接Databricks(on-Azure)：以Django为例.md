@@ -1,4 +1,3 @@
-By：李泽宇(lizy@ziliantech.net), [欧阳图](https://github.com/ouyangtu)（ouyangt@ziliantech.net）
 ## Databricks与湖仓一体
 
 什么是数据仓库？什么是数据湖？参见[[数据仓库和数据湖 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/399110417)](https://zhuanlan.zhihu.com/p/399110417)
@@ -53,9 +52,15 @@ Databricks工作区非常整洁直观，根本没有提到Spark这个词，隐�
 
 我们关注的主要是SQL接口：
 
-![image](https://user-images.githubusercontent.com/35723288/185083667-b5f9da85-d612-4d98-81da-3a9ee8863eee.png)
+![image-20220817163841539](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20220817163841539.png)
+
+### 建立集群：
 
 需要建立集群来进行SQL查询：
+
+![image-20220818111951041](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20220818111951041.png)
+
+点击SQL Warahouses，再点击Create SQL Warahouse。
 
 ![img](https://datamonkeysite.files.wordpress.com/2021/12/image-33.png?w=1191)
 
@@ -73,21 +78,40 @@ Databricks工作区非常整洁直观，根本没有提到Spark这个词，隐�
 
 因此，测试群集的总计价格为 0.22 * 4 + 0.64 * 2 = 2.16 $/小时
 
-### 配置项：
+### 集群运行环境参考：
 
 建立好集群后，可以得到下列的连接参数
 
-![image](https://user-images.githubusercontent.com/35723288/185083541-d949e651-2f8e-45f0-a9d1-113f84a2f3bb.png)
+```
+Cluster version：v 2022.27（current channel）
+Cluster size：2X-Small
+Scaling Cluster count: Active 1 Min 1 Max 1
+Location：East US
+```
 
-## 配置ODBC
+![image-20220817164503470](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20220817164503470.png)
+
+## 安装ODBC、后端配置
 
 官方文档：[[Connect Python and pyodbc to Azure Databricks - Azure Databricks | Microsoft Docs](https://docs.microsoft.com/en-us/azure/databricks/dev-tools/pyodbc)](https://docs.microsoft.com/en-us/azure/databricks/dev-tools/pyodbc)
 
 注意：pyodbc的最新版本可能存在问题，推荐的版本为4.0.32（[[pyodbc 4.0.34 breaks connectivity with Dremio ODBC – Dremio Support](https://support.dremio.com/hc/en-us/articles/7524094752667-pyodbc-4-0-34-breaks-connectivity-with-Dremio-ODBC)](https://support.dremio.com/hc/en-us/articles/7524094752667-pyodbc-4-0-34-breaks-connectivity-with-Dremio-ODBC)）
 
-### 一些可能遇到的问题：
+### 后端运行环境参考
 
-1.pyodbc是否支持连接池？支持。[[The pyodbc Module · mkleehammer/pyodbc Wiki (github.com)](https://github.com/mkleehammer/pyodbc/wiki/The-pyodbc-Module#pooling)](https://github.com/mkleehammer/pyodbc/wiki/The-pyodbc-Module#pooling)但是你需要设置ansi=True。[[Connection pooling and ANSI · Issue #950 · mkleehammer/pyodbc (github.com)](https://github.com/mkleehammer/pyodbc/issues/950)](https://github.com/mkleehammer/pyodbc/issues/950)
+```
+Docker image：FROM python:3.9
+OS：Debian GNU/Linux 11
+Databricks OBDC Driver：2.6.25
+Django：3.2.4
+pyodbc：4.0.32
+Location：Southeast Asia
+```
+
+### 配置后端一些可能遇到的问题：
+
+1.pyodbc是否支持连接池？支持。[[The pyodbc Module · mkleehammer/pyodbc Wiki (github.com)](https://github.com/mkleehammer/pyodbc/wiki/The-pyodbc-Module#pooling)](https://github.com/mkleehammer/pyodbc/wiki/The-pyodbc-Module#pooling)
+但是你需要设置ansi=True。[[Connection pooling and ANSI · Issue #950 · mkleehammer/pyodbc (github.com)](https://github.com/mkleehammer/pyodbc/issues/950)](https://github.com/mkleehammer/pyodbc/issues/950)
 
 2.代码的best practice？使用with语句关闭connection和游标。
 
@@ -124,17 +148,7 @@ with pyodbc.connect(DATABRICKS_CONN_STR, autocommit=True, ansi=True) as conn:
 	data = pd.read_sql("SELECT TOP(1000) * FROM customers", conn)
 ```
 
-4.效率比较慢
-
-对于含四万条数据的表，不经筛选，做group by后返回，需要10s左右。
-
-```SQL
-SELECT region, company_name, count(*) value 
-FROM dev.vc_en
-GROUP BY region, company_name
-```
-
-5.对于django，没有适用数据源为databricks的engine、ORM库（可参考[[pyodbc - How to use Django with Sql Server - Stack Overflow](https://stackoverflow.com/questions/32770942/how-to-use-django-with-sql-server)](https://stackoverflow.com/questions/32770942/how-to-use-django-with-sql-server)）)，来将查询结果集转化为对象。因此，为了进行聚合、筛选等操作，要么通过写SQL、要么写复杂的python字符串匹配语句。前者在传参时还需要考虑SQL注入的问题，这是在用django框架不需要考虑的问题。
+5.对于django，没有适用数据源为databricks的engine、ORM库（可参考[[pyodbc - How to use Django with Sql Server - Stack Overflow](https://stackoverflow.com/questions/32770942/how-to-use-django-with-sql-server)](https://stackoverflow.com/questions/32770942/how-to-use-django-with-sql-server)） ，来将查询结果集转化为对象。因此，为了进行聚合、筛选等操作，要么通过写SQL、要么写复杂的python字符串匹配语句。前者在传参时还需要考虑SQL注入的问题，这是在用django框架不需要考虑的问题。
 
 6.如果你使用docker来打包后端服务，需要安装适用databricks的ODBC Driver，可参考如下代码：
 
@@ -146,3 +160,58 @@ RUN dpkg -i ./simbaspark_2.6.25.1043-2_amd64.deb
 RUN rm simbaspark_2.6.25.1043-2_amd64.deb
 RUN apt-get install unixodbc unixodbc-dev -y
 ```
+
+## 查询效率的对比实验
+
+在azure databricks提供的sql editor里运行SQL和在后端通过ODBC连接databricks执行SQL进行效率的对比。
+
+### 实验一：简单地查询全表
+
+```SQL
+SELECT company_name FROM dev.company_info limit X
+（azure databricks sql不支持分页查询。first和offset关键字不存在。只能查询前N条，limit N。）
+```
+
+|         | sql editor | sql ODBC |
+| ------- | ---------- | -------- |
+| X=10    | 503ms      | 1.77s    |
+| X=1000  | 587ms      | 1.81s    |
+| X=10000 | 591ms      | 2.26s    |
+
+注：sql editor对同一查询（SQL）有缓存，上表中的数据为第一次查询所需的时间。
+
+### 实验二：含Where条件的筛选查询
+
+```SQL
+SELECT company_name FROM dev.company_info Where region = '北京市' limit X
+```
+
+|         | sql editor | sql ODBC |
+| ------- | ---------- | -------- |
+| X=10    | 445ms      | 1.27s    |
+| X=1000  | 488ms      | 1.72s    |
+| X=10000 | 741ms      | 2.35s    |
+
+### 实验三：含聚合（group by + count）的复杂查询
+
+```SQL
+SELECT company_name, count(*) FROM dev.company_info group by company_name limit X
+```
+
+|         | sql editor | sql ODBC |
+| ------- | ---------- | -------- |
+| X=10    | 438ms      | 1.26s    |
+| X=1000  | 559ms      | 1.21s    |
+| X=10000 | 484ms      | 2.42s    |
+
+### 实验四：多线程连接databricks：
+
+结果是databricks支持并发连接，测试时未见排队现象。
+
+![image-20220818121710529](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20220818121710529.png)
+
+评价：
+
+1. 使用ODBC连接Databricks还是有一定的延迟，可能是由于集群位置、后端位置差异造成的。
+2. Databricks对查询有缓存。
+3. 总体时间上可以接受。
