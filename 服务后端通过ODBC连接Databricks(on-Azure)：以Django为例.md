@@ -1,3 +1,5 @@
+By：李泽宇([lizy@ziliantech.net](mailto:lizy@ziliantech.net)), [欧阳图](https://github.com/ouyangtu)（[ouyangt@ziliantech.net](mailto:ouyangt@ziliantech.net)）
+
 ## Databricks与湖仓一体
 
 什么是数据仓库？什么是数据湖？参见[[数据仓库和数据湖 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/399110417)](https://zhuanlan.zhihu.com/p/399110417)
@@ -52,13 +54,13 @@ Databricks工作区非常整洁直观，根本没有提到Spark这个词，隐�
 
 我们关注的主要是SQL接口：
 
-![image-20220817163841539](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20220817163841539.png)
+![image](https://user-images.githubusercontent.com/35723288/185292859-664e0c78-c3bd-42c1-86dd-09e422a7acda.png)
 
 ### 建立集群：
 
 需要建立集群来进行SQL查询：
 
-![image-20220818111951041](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20220818111951041.png)
+![image](https://user-images.githubusercontent.com/35723288/185292891-73b5f6ef-4d4f-4333-81da-f6e2e3bfbb84.png)
 
 点击SQL Warahouses，再点击Create SQL Warahouse。
 
@@ -89,7 +91,7 @@ Scaling Cluster count: Active 1 Min 1 Max 1
 Location：East US
 ```
 
-![image-20220817164503470](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20220817164503470.png)
+![image](https://user-images.githubusercontent.com/35723288/185292927-9092ae21-d956-4122-a4f9-6577a1245818.png)
 
 ## 安装ODBC、后端配置
 
@@ -208,7 +210,7 @@ SELECT company_name, count(*) FROM dev.company_info group by company_name limit 
 
 结果是databricks支持并发连接，测试时未见排队现象。
 
-![image-20220818121710529](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20220818121710529.png)
+![image](https://user-images.githubusercontent.com/35723288/185292954-2eda2c0b-bb48-4e0a-8191-81d49afc56c9.png)
 
 评价：
 
