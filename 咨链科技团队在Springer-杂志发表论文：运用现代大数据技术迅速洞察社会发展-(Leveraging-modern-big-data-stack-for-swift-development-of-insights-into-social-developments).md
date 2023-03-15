@@ -8,5 +8,5 @@ By designing and implementing a flexible big data stack that could bring in a va
 
 
 
-(Full Paper Link)[https://github.com/ziliantech-org/doc-zilian-wiki/blob/main/publications/22%20swift_big_data_stack.pdf]
+[Full Paper Link](https://github.com/ziliantech-org/doc-zilian-wiki/blob/main/publications/22%20swift_big_data_stack.pdf)
 
